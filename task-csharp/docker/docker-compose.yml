@@ -1,0 +1,69 @@
+# task-csharp docker-compose.yml — Azure Functions isolated worker (.NET 10)
+# Puerto 9900 (después de Python 9800)
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/app/Dockerfile
+    container_name: cont-task-csharp-app
+    ports:
+      - "9900:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - APP_ENV=local
+      - DB_PATH=/app/data/task_cruds.sqlite
+      - JWT_SECRET=dev-secret-change-in-production-min-32-chars-long
+      - JWT_ISSUER=task-csharp
+      - JWT_AUDIENCE=task-csharp
+      - JWT_EXPIRY_MINUTES=60
+      - BCRYPT_COST=12
+      - SENDMAIL_PATH=/usr/sbin/sendmail
+      - MAIL_FROM=noreply@task-csharp.local
+      - MAIL_SMTP_HOST=mailpit
+      - MAIL_SMTP_PORT=1025
+      - MAIL_SMTP_USER=
+      - MAIL_SMTP_PASS=
+      - CORS_ALLOWED_ORIGINS=http://localhost:9200,http://localhost:9400
+      - APP_LOG_PATH=/app/logs
+    volumes:
+      - task-csharp-data:/app/data
+      - ../storage/logs:/app/logs
+    depends_on:
+      mailpit:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 15s
+      retries: 3
+    entrypoint: ["/bin/bash", "/app/entrypoint.sh"]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: cont-task-csharp-mailpit
+    ports:
+      - "9925:8025"   # Web UI
+      - "1025:1025"   # SMTP
+    environment:
+      - MP_SMTP_AUTH_ACCEPT_ANY=1
+      - MP_SMTP_AUTH_ALLOW_INSECURE=1
+    volumes:
+      - task-csharp-mailpit:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8025/"]
+      interval: 10s
+      timeout: 5s
+      start_period: 5s
+      retries: 5
+
+volumes:
+  task-csharp-data:
+  task-csharp-mailpit:
+
+networks:
+  default:
+    name: task-csharp-network

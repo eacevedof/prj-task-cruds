@@ -5,7 +5,7 @@
 DOCKER ?= docker
 
 # nombre -> carpeta task-<nombre> · puertos en readme.md
-BACKS  := php go rust nodejs java python
+BACKS  := php go rust nodejs java python csharp
 FRONTS := js webassembly
 ALL    := $(BACKS) $(FRONTS)
 
@@ -50,8 +50,8 @@ $(addprefix down-,$(ALL)): down-%:
 ps: ## contenedores de todos los proyectos (task-*) · make ps
 	$(DOCKER) ps -a --filter name=cont-task- --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 
-health: ## health de cada back (9100 php · 9300 go · 9500 rust · 9600 nodejs · 9700 java · 9800 python) y de los fronts · make health
-	@for e in php:9100 go:9300 rust:9500 nodejs:9600 java:9700 python:9800; do \
+health: ## health de cada back (9100 php · 9300 go · 9500 rust · 9600 nodejs · 9700 java · 9800 python · 9900 csharp) y de los fronts · make health
+	@for e in php:9100 go:9300 rust:9500 nodejs:9600 java:9700 python:9800 csharp:9900; do \
 		printf "%-12s" $${e%%:*}; curl -s -m 3 -o /dev/null -w "%{http_code}\n" http://localhost:$${e##*:}/health || echo "down"; done
 	@for e in js:9200 webassembly:9400; do \
 		printf "%-12s" $${e%%:*}; curl -s -m 3 -o /dev/null -w "%{http_code}\n" http://localhost:$${e##*:}/ || echo "down"; done

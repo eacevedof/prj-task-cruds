@@ -8,6 +8,7 @@ export const BackendCodeEnum = Object.freeze({
     NODEJS: "nodejs",
     JAVA: "java",
     PYTHON: "python",
+    CSHARP: "csharp",
 
     DEFAULT: "php",
 });

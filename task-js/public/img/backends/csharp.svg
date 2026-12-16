@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" role="img" aria-label="C#">
+    <!-- hexagono morado de C#, dibujo propio -->
+    <path d="M12 2 L22 7.7 V18.3 L12 24 L2 18.3 V7.7 Z" fill="#68217a" stroke="#4b1559" stroke-width="1.2" stroke-linejoin="round"/>
+    <text x="12" y="17.5" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="10" font-weight="bold" fill="#fff">C#</text>
+    <text x="43" y="22" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="17" font-weight="bold" fill="#68217a">c#</text>
+</svg>

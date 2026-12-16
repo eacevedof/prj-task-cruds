@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TaskCSharp.Modules.GraphQl</RootNamespace>
+    <AssemblyName>TaskCSharp.Modules.GraphQl</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\TaskCSharp.Core.csproj" />
+    <ProjectReference Include="..\Users\TaskCSharp.Modules.Users.csproj" />
+    <ProjectReference Include="..\Tasks\TaskCSharp.Modules.Tasks.csproj" />
+    <ProjectReference Include="..\Shared\TaskCSharp.Modules.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GraphQL" Version="8.0.0" />
+    <PackageReference Include="GraphQL.SystemTextJson" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <EmbeddedResource Include="Infrastructure\Providers\schema.graphql" LogicalName="TaskCSharp.Modules.GraphQl.schema.graphql" />
+  </ItemGroup>
+</Project>

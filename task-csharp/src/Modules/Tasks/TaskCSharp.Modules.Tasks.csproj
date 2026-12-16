@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TaskCSharp.Modules.Tasks</RootNamespace>
+    <AssemblyName>TaskCSharp.Modules.Tasks</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\TaskCSharp.Core.csproj" />
+    <ProjectReference Include="..\Users\TaskCSharp.Modules.Users.csproj" />
+    <ProjectReference Include="..\Shared\TaskCSharp.Modules.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="GraphQL" Version="8.0.0" />
+    <EmbeddedResource Include="Infrastructure\Providers\tasks.graphql" LogicalName="TaskCSharp.Modules.Tasks.tasks.graphql" />
+  </ItemGroup>
+</Project>

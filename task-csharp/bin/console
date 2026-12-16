@@ -1,0 +1,11 @@
+#!/bin/sh
+# Consola de task-csharp (el console/console.php de task-php): bin/console help
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+
+# Contenedor (solo runtime publicado): /app/console/TaskCSharp.Console
+if [ -x "$ROOT/console/TaskCSharp.Console" ]; then
+    exec "$ROOT/console/TaskCSharp.Console" "$@"
+fi
+
+# Checkout local: compila/ejecuta el proyecto Console
+exec dotnet run --project "$ROOT/src/Console/TaskCSharp.Console.csproj" -- "$@"

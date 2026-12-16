@@ -22,6 +22,7 @@ Usuario de prueba: `tasker` / `Demo.1234`.
 | 6 | task-nodejs | [:9600/health](http://localhost:9600/health) | [:9600/api/v1](http://localhost:9600/api/v1) | [:9600/api/v1/changelog](http://localhost:9600/api/v1/changelog) | [:9625](http://localhost:9625) |
 | 7 | task-java | [:9700/health](http://localhost:9700/health) | [:9700/api/v1](http://localhost:9700/api/v1) | [:9700/api/v1/changelog](http://localhost:9700/api/v1/changelog) | [:9725](http://localhost:9725) |
 | 8 | task-python | [:9800/health](http://localhost:9800/health) | [:9800/api/v1](http://localhost:9800/api/v1) | [:9800/api/v1/changelog](http://localhost:9800/api/v1/changelog) | [:9825](http://localhost:9825) |
+| 9 | task-csharp | [:9900/health](http://localhost:9900/health) | [:9900/api/v1](http://localhost:9900/api/v1) | [:9900/api/v1/changelog](http://localhost:9900/api/v1/changelog) | [:9925](http://localhost:9925) |
 
 En todos los backs, además (solo `POST`, no se abren en el navegador):
 
@@ -36,7 +37,7 @@ Requisitos: Docker (con Compose) y `make` (en Windows, Git Bash o WSL). Nada de 
 2. API Python: `cd task-python && make start` → <http://localhost:9800/health> (Mailpit en :9825). En Linux con docker bajo sudo: `make start DOCKER="sudo docker"`.
 3. Front: `cd ../task-js && make start` → <http://localhost:9200>; arriba a la derecha, elige el logo de **Python**. Usuario de prueba: `tasker` / `Demo.1234`.
 4. Tests de la API: `cd task-python && make test` (54 casos) · vulnerabilidades de dependencias: `make audit`.
-5. Todo de una vez desde la raíz: `make up` (los 6 backs y los 2 fronts), `make up b="python" f="js"` (solo esos), `make up-python`, `make health`, `make ps`, `make down`. `make help` lista los targets.
+5. Todo de una vez desde la raíz: `make up` (los 7 backs y los 2 fronts), `make up b="python csharp" f="js"` (solo esos), `make up-python`, `make up-csharp`, `make health`, `make ps`, `make down`. `make help` lista los targets.
 6. Parar: `make down` en la raíz o en cada carpeta.
 
 

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TaskCSharp.Tests</RootNamespace>
+    <AssemblyName>TaskCSharp.Tests</AssemblyName>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\Core\TaskCSharp.Core.csproj" />
+    <ProjectReference Include="..\src\Modules\Users\TaskCSharp.Modules.Users.csproj" />
+    <ProjectReference Include="..\src\Modules\Tasks\TaskCSharp.Modules.Tasks.csproj" />
+    <ProjectReference Include="..\src\Modules\GraphQl\TaskCSharp.Modules.GraphQl.csproj" />
+    <ProjectReference Include="..\src\Modules\Shared\TaskCSharp.Modules.Shared.csproj" />
+    <ProjectReference Include="..\src\Modules\Mailer\TaskCSharp.Modules.Mailer.csproj" />
+    <ProjectReference Include="..\src\Modules\Devops\TaskCSharp.Modules.Devops.csproj" />
+    <ProjectReference Include="..\src\Modules\Open\TaskCSharp.Modules.Open.csproj" />
+    <ProjectReference Include="..\src\Console\TaskCSharp.Console.csproj" />
+    <ProjectReference Include="..\TaskCSharp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\database\migrations\**\*.sql" Link="database\migrations\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="2.9.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="GraphQL" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="9.0.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TaskCSharp.Modules.Open</RootNamespace>
+    <AssemblyName>TaskCSharp.Modules.Open</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\TaskCSharp.Core.csproj" />
+    <ProjectReference Include="..\Shared\TaskCSharp.Modules.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Infrastructure\Documentation\Views\documentation.md" LogicalName="TaskCSharp.Modules.Open.documentation.md" />
+    <EmbeddedResource Include="Infrastructure\Documentation\Views\changelog.md" LogicalName="TaskCSharp.Modules.Open.changelog.md" />
+    <EmbeddedResource Include="Infrastructure\Documentation\Assets\documentation.css" LogicalName="TaskCSharp.Modules.Open.documentation.css" />
+    <EmbeddedResource Include="Infrastructure\Documentation\Assets\documentation.js" LogicalName="TaskCSharp.Modules.Open.documentation.js" />
+  </ItemGroup>
+</Project>

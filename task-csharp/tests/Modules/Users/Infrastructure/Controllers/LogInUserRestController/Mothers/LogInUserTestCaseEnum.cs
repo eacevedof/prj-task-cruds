@@ -1,0 +1,9 @@
+namespace TaskCSharp.Tests.Modules.Users.Infrastructure.Controllers.LogInUserRestController.Mothers;
+
+public static class LogInUserTestCaseEnum
+{
+    public const string OK_AS_SUCCESS_BY_VALID_CREDENTIALS_WITH_OTHER_CASE = "OK_AS_SUCCESS_BY_VALID_CREDENTIALS_WITH_OTHER_CASE";
+    public const string NOK_AS_UNAUTHORIZED_BY_WRONG_PASSWORD = "NOK_AS_UNAUTHORIZED_BY_WRONG_PASSWORD";
+    public const string NOK_AS_UNAUTHORIZED_BY_UNKNOWN_USER_NAME = "NOK_AS_UNAUTHORIZED_BY_UNKNOWN_USER_NAME";
+    public const string NOK_AS_UNAUTHORIZED_BY_USER_WITHOUT_PASSWORD = "NOK_AS_UNAUTHORIZED_BY_USER_WITHOUT_PASSWORD";
+}

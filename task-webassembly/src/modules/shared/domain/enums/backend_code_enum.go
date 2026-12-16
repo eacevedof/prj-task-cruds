@@ -8,6 +8,7 @@ var BackendCodeEnum = struct {
 	NODEJS string
 	JAVA   string
 	PYTHON string
+	CSHARP string
 
 	DEFAULT string
 }{
@@ -17,6 +18,7 @@ var BackendCodeEnum = struct {
 	NODEJS: "nodejs",
 	JAVA:   "java",
 	PYTHON: "python",
+	CSHARP: "csharp",
 
 	DEFAULT: "php",
 }

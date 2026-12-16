@@ -1,0 +1,11 @@
+#!/bin/sh
+# API de task-csharp (el public/index.php de task-php): bin/api
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+
+# Checkout local: ejecuta el proyecto Azure Functions con dotnet
+if [ -f "$ROOT/TaskCSharp.csproj" ]; then
+    exec dotnet run --project "$ROOT/TaskCSharp.csproj" -- "$@"
+fi
+
+# Contenedor (solo runtime publicado): arranca el host de Azure Functions
+exec /opt/startup/start_nonappservice.sh "$@"
